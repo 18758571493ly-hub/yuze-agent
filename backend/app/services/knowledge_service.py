@@ -57,7 +57,7 @@ class KnowledgeService:
         file_size: int,
     ) -> KnowledgeDocument:
         """上传文档"""
-        file_ext = file_name.rsplit(".", 1)[-1].lower() if "." in file_name else ""
+        file_ext = file_name.rsplit(".", 1)[-1].lower() if (file_name and "." in file_name) else ""
 
         if file_ext not in settings.allowed_file_types:
             raise UnsupportedFileTypeError()

@@ -490,7 +490,7 @@ async def _test_stdio_server(
             "params": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "tianting-test", "version": "1.0.0"},
+                "clientInfo": {"name": "yuze-test", "version": "1.0.0"},
             },
         }
         message = json.dumps(init_request) + "\n"
@@ -507,7 +507,7 @@ async def _test_stdio_server(
             response = json.loads(response_line.decode().strip())
 
             if "result" in response:
-                result_data = response["result"]
+                result_data = response["result"] or {}
                 server_info = result_data.get("serverInfo", {})
                 capabilities = result_data.get("capabilities", {})
                 if capabilities.get("tools"):
@@ -537,7 +537,7 @@ async def _test_stdio_server(
                             process.stdout.readline(), timeout=5.0
                         )
                         tools_response = json.loads(tools_line.decode().strip())
-                        tools_list = tools_response.get("result", {}).get("tools", [])
+                        tools_list = (tools_response or {}).get("result", {}).get("tools", [])
                         tools_count = len(tools_list)
                 except Exception:
                     if tools_count == -1:
@@ -545,7 +545,7 @@ async def _test_stdio_server(
 
                 return "online", latency, tools_count, None, tools_list
             else:
-                error_msg = response.get("error", {}).get("message", "协议握手失败")
+                error_msg = (response or {}).get("error", {}).get("message", "协议握手失败")
                 error = error_msg
                 return "offline", latency, 0, error, []
 

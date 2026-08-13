@@ -1,5 +1,5 @@
 # ============================================================================
-# TianTing Docker Compose — 开发模式覆盖
+# 宇泽 Docker Compose — 开发模式覆盖
 
 # 启动: docker compose up -d
 # 无需指定文件，Docker 会自动寻找 override 文件进行覆盖
@@ -39,8 +39,8 @@ services:
       - DEBUG=true
     volumes:
       - ./backend:/app:ro
-      - tianting_uploads:/tmp/tianting/uploads
-      - tianting_data:/home/tianting/.tianting
+      - yuze_uploads:/tmp/yuze/uploads
+      - yuze_data:/home/yuze/.yuze
     command: uvicorn app.main:app --host 0.0.0.0 --port 2811 --reload
 
   frontend:

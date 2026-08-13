@@ -26,7 +26,7 @@ export const useSettingStore = create<SettingState>()(
       toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
     }),
     {
-      name: 'tianting-settings',
+      name: 'yuze-settings',
     }
   )
 );

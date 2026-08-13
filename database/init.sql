@@ -1,5 +1,5 @@
 -- ============================================================================
--- 天听（TianTing）数据库初始化脚本
+-- 宇泽（YuZe）数据库初始化脚本
 -- ============================================================================
 -- 多数据库架构说明
 -- ============================================================================
@@ -29,14 +29,14 @@
 -- 注意：以下语句需要以超级用户身份执行
 -- 如果数据库已存在，可跳过此部分
 
--- CREATE DATABASE tianting
+-- CREATE DATABASE yuze
 --     WITH ENCODING = 'UTF8'
 --     LC_COLLATE = 'en_US.UTF-8'
 --     LC_CTYPE = 'en_US.UTF-8'
 --     TEMPLATE = template0;
 
 -- 连接到目标数据库后执行以下内容
--- \c tianting
+-- \c yuze
 
 -- ============================================================================
 -- Part 2: 启用扩展
@@ -795,7 +795,7 @@ CREATE TRIGGER trg_settings_updated_at
 -- ║  init.sql 仅负责建表，不包含业务数据。如需初始化测试环境数据，          ║
 -- ║  请执行 seed.sql 脚本：                                                  ║
 -- ║                                                                          ║
--- ║    psql -U tianting -d tianting -f database/seed.sql                     ║
+-- ║    psql -U yuze -d yuze -f database/seed.sql                     ║
 -- ║                                                                          ║
 -- ║  seed.sql 包含以下初始数据：                                             ║
 -- ║    - 基础账号（Administrator + Operator）                              ║

@@ -367,6 +367,7 @@ export default function HistoryPage() {
             columns={columns}
             dataSource={data}
             loading={loading}
+            rowKey="id"
             rowClassName={(_, index) => index % 2 === 1 ? 'bg-surface-container-low/30' : ''}
             pagination={{
               current: pagination.current,
@@ -394,7 +395,7 @@ export default function HistoryPage() {
           <Drawer
             title={t('details')}
             placement="right"
-            width={600}
+            size={600}
             onClose={() => setDetailsVisible(false)}
             open={detailsVisible}
           >

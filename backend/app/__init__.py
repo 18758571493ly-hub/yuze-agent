@@ -1,5 +1,5 @@
 """
-TianTing Application Package
+宇泽 Application Package
 智能客服系统后端应用
 """
 

@@ -77,7 +77,8 @@
       "resolved": "已解决",
       "processing": "处理中",
       "transferred": "已转接"
-    }
+    },
+    "YYYY-MM-DD": "YYYY-MM-DD"
   },
   "Dashboard": {
     "title": "仪表盘概览",
@@ -110,7 +111,8 @@
       "autoResolved": "自动解决",
       "humanAgent": "人工客服",
       "viewDetails": "查看详情",
-      "noData": "暂无最近会话"
+      "noData": "暂无最近会话",
+      "waiting": "等待中"
     }
   },
   "Agents": {
@@ -220,7 +222,9 @@
     "storageStatus": "存储状态",
     "storageDBOnly": "仅数据库",
     "storageDiskDB": "磁盘+数据库",
-    "viewDetails": "查看详情"
+    "viewDetails": "查看详情",
+    "close": "关闭",
+    "importConflict": "该技能已存在（名称冲突），请先删除已有技能或修改 SKILL.md 中的 name"
   },
   "Knowledge": {
     "title": "知识库管理",
@@ -228,6 +232,7 @@
     "uploadDoc": "上传文档",
     "docTab": "文档管理",
     "qaTab": "问答管理",
+    "uploading": "上传中...",
     "doc": {
       "search": "搜索文档...",
       "filter": "筛选",
@@ -408,11 +413,17 @@
     "photoEvidence": "请求图片证据",
     "refundProcessing": "确认退款处理",
     "delayApology": "抱歉延迟/忙碌",
+    "conversationId": "会话 ID",
+    "noMessages": "暂无消息",
+    "noWaitingUsers": "暂无等待用户",
+    "selectUserHint": "请选择一个用户开始",
+    "selectUserHintDesc": "从队列中点击等待中的用户以开始对话",
     "intents": {
       "afterSales": "售后服务",
       "orderStatus": "订单状态",
       "productQuery": "产品查询",
-      "returns": "退换货"
+      "returns": "退换货",
+      "general": "通用"
     },
     "attachImage": "发送图片",
     "attachFile": "发送文件",
@@ -519,7 +530,7 @@
     "backToLogin": "返回登录",
     "loginFailed": "登录失败，请检查用户名和密码",
     "signingIn": "登录中...",
-    "footer": "© 2026 TianTing. sibuchen. 保留所有权利。",
+    "footer": "© 2026 宇泽. 保留所有权利。",
     "placeholderEmail": "输入您的邮箱",
     "placeholderPassword": "输入您的密码",
     "placeholderUsername": "输入您的用户名",
@@ -550,6 +561,7 @@
     "saving": "保存中...",
     "saveSuccess": "保存成功",
     "saveFailed": "保存失败",
+    "unsavedChanges": "您有未保存的更改，确定要离开吗？",
     "types": {
       "orchestrator": "编排智能体",
       "faq": "FAQ智能体",

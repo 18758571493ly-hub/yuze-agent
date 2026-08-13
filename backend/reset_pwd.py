@@ -10,7 +10,7 @@ async def u():
         from sqlalchemy import text
         await db.execute(
             text('UPDATE users SET password_hash = :h WHERE username = :u'),
-            {'h': h, 'u': 'sibuchen'}
+            {'h': h, 'u': 'admin'}
         )
         await db.commit()
     print('Password updated to: test123')

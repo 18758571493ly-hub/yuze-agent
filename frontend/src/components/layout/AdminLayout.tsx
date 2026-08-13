@@ -135,12 +135,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       >
         <div className="flex items-end justify-center h-16 pb-2">
           <a
-            href="https://github.com/sibuchen"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/dashboard"
             className="text-xl font-bold text-primary truncate px-4 hover:opacity-80 transition-opacity"
           >
-            {sidebarCollapsed ? 'TiTi' : 'TianTing'}
+            {sidebarCollapsed ? '宇泽' : '宇泽'}
           </a>
         </div>
         <div

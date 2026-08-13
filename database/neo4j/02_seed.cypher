@@ -1,10 +1,10 @@
 // ============================================================================
-// TianTing Neo4j Seed Data
-// 天听系统 Neo4j 预置图节点和关系
+// YuZe Neo4j Seed Data
+// 宇泽系统 Neo4j 预置图节点和关系
 // ============================================================================
 
 MERGE (u:User {id: 'u00000000000000000000000001', name: '管理员'})
 MERGE (u2:User {id: 'u00000000000000000000000002', name: '普通用户'});
 
-MERGE (a:Agent {id: 'a00000000000000000000000001', name: '天听主控', type: 'orchestrator', is_enabled: true})
+MERGE (a:Agent {id: 'a00000000000000000000000001', name: '宇泽主控', type: 'orchestrator', is_enabled: true})
 MERGE (a2:Agent {id: 'a00000000000000000000000002', name: '通用助手', type: 'assistant', is_enabled: true});

@@ -55,7 +55,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
             theme={{
               algorithm: isDarkMode ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
               token: {
-                colorPrimary: isDarkMode ? '#afc6ff' : '#0057c2',
+                colorPrimary: isDarkMode ? '#ffb59d' : '#e8590c',
                 borderRadius: 8,
                 fontFamily: 'Inter, PingFang SC, Microsoft YaHei, sans-serif',
               },

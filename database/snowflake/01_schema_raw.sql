@@ -1,6 +1,6 @@
 -- ============================================================================
--- TianTing Snowflake RAW Layer Schema
--- 天听系统 Snowflake 原始数据层表结构
+-- YuZe Snowflake RAW Layer Schema
+-- 宇泽系统 Snowflake 原始数据层表结构
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS TIANTING_RAW;

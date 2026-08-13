@@ -1,5 +1,5 @@
 -- ============================================================================
--- 天听（TianTing）种子数据脚本
+-- 宇泽种子数据脚本
 -- ============================================================================
 -- 多数据库架构说明
 -- ============================================================================
@@ -16,7 +16,7 @@
 --
 -- 使用方法：
 --   1. 确保已执行 init.sql 完成建表
---   2. 执行本脚本：psql -U tianting -d tianting -f seed.sql
+--   2. 执行本脚本：psql -U yuze -d yuze -f seed.sql
 --   3. 登录 Admin UI (http://localhost:3534/login)，进入"模型配置"页面
 --      编辑"默认模型"，填入真实的 API Key 和 Base URL
 --   4. 进入"知识库"页面上传文档，进入"问答管理"创建 QA 条目
@@ -29,32 +29,32 @@
 
 -- --------------------------------------------------------------------------
 -- 1.1 默认管理员账号（Administrator）
--- 用户名：sibuchen  密码：sibuchen666（bcrypt 哈希，rounds=12）
+-- 用户名：admin  密码：admin666（bcrypt 哈希，rounds=12）
 -- 身份：Administrator — 可访问 /dashboard、/agents、/skills、/tools、/knowledge、/history、/users、/api-keys、/settings
 -- ⚠️ 生产环境请务必修改默认密码！
 -- --------------------------------------------------------------------------
 INSERT INTO users (id, username, email, password_hash, role, status)
 VALUES (
     'a0000000-0000-0000-0000-000000000001',
-    'sibuchen',
-    'sibuchen@tianting.local',
-    '$2b$12$8haEWzLRyK51fSfrPGWkW.jkzoxOD0QpLkeF.7AP8MMcdh.lOpfyK',
+    'admin',
+    'admin@yuze.local',
+    '$2b$12$9evBYSD8jHiDqohiUwlLHubl1Jj3XnmCrPadiJoPEprz2nNlYuNUi',
     'admin',
     'active'
 );
 
 -- --------------------------------------------------------------------------
 -- 1.2 默认操作员账号（Operator）
--- 用户名：oohaowei  密码：oohaowei666（bcrypt 哈希，rounds=12）
+-- 用户名：operator  密码：operator666（bcrypt 哈希，rounds=12）
 -- 身份：Operator — 仅可访问人工服务、历史记录（仅自己的）、系统设置
 -- ⚠️ 生产环境请务必修改默认密码！
 -- --------------------------------------------------------------------------
 INSERT INTO users (id, username, email, password_hash, role, status)
 VALUES (
     'a0000000-0000-0000-0000-000000000002',
-    'oohaowei',
-    'oohaowei@tianting.local',
-    '$2b$12$mPkpIAujakKkpdtHRKz4Ge.ljDU61LffBXLHVDGqHSkAA2gQ3sWt.',
+    'operator',
+    'operator@yuze.local',
+    '$2b$12$irYjHUPHgX5.qENrZekPzOib4OxNKBF/clGkKgbhpNkBlaq92PRSa',
     'operator',
     'active'
 );
@@ -67,10 +67,10 @@ INSERT INTO settings (category, key, value, description) VALUES
 ('appearance', 'theme', '"light"'::jsonb, '界面主题'),
 ('notifications', 'humanServiceSound', 'true'::jsonb, '人工客服请求声音提醒'),
 ('notifications', 'systemAlertSound', 'true'::jsonb, '系统告警声音提醒'),
-('chat_widget', 'welcomeMessage', '"您好！欢迎使用 TianTing 客服系统，有什么可以帮您的？"'::jsonb, '聊天窗口欢迎语'),
+('chat_widget', 'welcomeMessage', '"您好！欢迎使用宇泽客服系统，有什么可以帮您的？"'::jsonb, '聊天窗口欢迎语'),
 ('chat_widget', 'maxMessages', '10'::jsonb, '聊天窗口最大消息数'),
 ('about', 'version', '"v1.0.0"'::jsonb, '系统版本号'),
-('about', 'repository', '"https://github.com/xxx/tianting"'::jsonb, '代码仓库地址'),
+('about', 'repository', '"https://github.com/xxx/yuze"'::jsonb, '代码仓库地址'),
 ('cache', 'conversation_ttl', '300'::jsonb, '会话缓存过期时间（秒）'),
 ('cache', 'chat_history_ttl', '600'::jsonb, '对话历史缓存过期时间（秒）');
 
@@ -349,7 +349,7 @@ INSERT INTO tool_configs (id, name, name_en, icon, description, category, catego
 -- 执行完本脚本后，请按以下步骤完成配置：
 --
 -- [ ] 1. 登录 Admin UI: http://localhost:3534/login
---        账号: sibuchen / 密码: sibuchen666
+--        账号: admin / 密码: admin666
 --
 -- [ ] 2. 配置模型 API Key:
 --        进入"模型配置"页面 → 编辑"默认模型" → 填入真实的 API Key → 保存

@@ -78,7 +78,8 @@
       "resolved": "Resolved",
       "processing": "Processing",
       "transferred": "Transferred"
-    }
+    },
+    "YYYY-MM-DD": "YYYY-MM-DD"
   },
   "Dashboard": {
     "title": "Dashboard Overview",
@@ -111,7 +112,8 @@
       "autoResolved": "Auto-resolved",
       "humanAgent": "Human Agent",
       "viewDetails": "View Details",
-      "noData": "No recent conversations"
+      "noData": "No recent conversations",
+      "waiting": "Waiting"
     }
   },
   "Agents": {
@@ -221,7 +223,9 @@
     "storageStatus": "Storage Status",
     "storageDBOnly": "DB Only",
     "storageDiskDB": "Disk + DB",
-    "viewDetails": "View Details"
+    "viewDetails": "View Details",
+    "close": "Close",
+    "importConflict": "This skill already exists (name conflict). Please delete the existing skill or modify the name in SKILL.md"
   },
   "Knowledge": {
     "title": "Knowledge Base Management",
@@ -229,6 +233,7 @@
     "uploadDoc": "Upload Document",
     "docTab": "Document Management",
     "qaTab": "Q&A Management",
+    "uploading": "Uploading...",
     "doc": {
       "search": "Search documents...",
       "filter": "Filter",
@@ -413,11 +418,17 @@
     "photoEvidence": "Request Photo Evidence",
     "refundProcessing": "Confirm Refund Processing",
     "delayApology": "Apologize for Delay",
+    "conversationId": "Conversation ID",
+    "noMessages": "No messages",
+    "noWaitingUsers": "No waiting users",
+    "selectUserHint": "Select a user to start",
+    "selectUserHintDesc": "Click on a waiting user from the queue to begin the conversation",
     "intents": {
       "afterSales": "After-sales",
       "orderStatus": "Order Status",
       "productQuery": "Product Query",
-      "returns": "Returns"
+      "returns": "Returns",
+      "general": "General"
     }
   },
   "Users": {
@@ -518,9 +529,10 @@
     "resetPassword": "Reset Password",
     "sendLink": "Send Reset Link",
     "backToLogin": "Back to Login",
+    "resetLinkSent": "Reset link sent to your email!",
     "loginFailed": "Login failed, please check your credentials",
     "signingIn": "Signing in...",
-    "footer": "© 2026 TianTing. sibuchen. All rights reserved.",
+    "footer": "© 2026 宇泽. All rights reserved.",
     "placeholderEmail": "Enter your email",
     "placeholderPassword": "Enter your password",
     "placeholderUsername": "Enter your username",
@@ -551,6 +563,7 @@
     "saving": "Saving...",
     "saveSuccess": "Saved successfully",
     "saveFailed": "Save failed",
+    "unsavedChanges": "You have unsaved changes. Are you sure you want to leave?",
     "types": {
       "orchestrator": "Orchestrator Agent",
       "faq": "FAQ Agent",

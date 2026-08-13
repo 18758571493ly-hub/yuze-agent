@@ -76,6 +76,8 @@ class Neo4jManager:
     async def merge_agent(self, agent_id: str, name: str, agent_type: str, is_enabled: bool) -> bool:
         if not self.enabled:
             return False
+        if not agent_id:
+            return False
         try:
             await self.run(
                 """
@@ -99,6 +101,8 @@ class Neo4jManager:
     ) -> bool:
         if not self.enabled:
             return False
+        if not from_id or not to_id:
+            return False
         try:
             cypher = f"""
                 MATCH (a:{from_label} {{id: $from_id}})
@@ -113,6 +117,8 @@ class Neo4jManager:
 
     async def delete_node(self, node_id: str, label: str) -> bool:
         if not self.enabled:
+            return False
+        if not node_id:
             return False
         try:
             await self.run(
@@ -137,6 +143,8 @@ class Neo4jManager:
     async def merge_user(self, user_id: str, name: str) -> bool:
         if not self.enabled:
             return False
+        if not user_id:
+            return False
         try:
             await self.run(
                 "MERGE (u:User {id: $id}) SET u.name = $name",
@@ -149,6 +157,8 @@ class Neo4jManager:
 
     async def merge_conversation(self, conversation_id: str, intent: str = "", channel: str = "") -> bool:
         if not self.enabled:
+            return False
+        if not conversation_id:
             return False
         try:
             await self.run(

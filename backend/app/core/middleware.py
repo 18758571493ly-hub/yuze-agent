@@ -44,7 +44,7 @@ def setup_exception_handlers(app: FastAPI) -> None:
     async def tianting_exception_handler(
         request: Request, exc: TiantingException
     ) -> JSONResponse:
-        """天听异常处理器"""
+        """宇泽异常处理器"""
         return JSONResponse(
             status_code=exc.http_status,
             content={

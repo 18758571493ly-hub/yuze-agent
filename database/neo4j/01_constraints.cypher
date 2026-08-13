@@ -1,6 +1,6 @@
 // ============================================================================
-// TianTing Neo4j Constraints & Indexes
-// 天听系统 Neo4j 图数据库约束和索引
+// YuZe Neo4j Constraints & Indexes
+// 宇泽系统 Neo4j 图数据库约束和索引
 // ============================================================================
 
 CREATE CONSTRAINT agent_id_unique IF NOT EXISTS FOR (a:Agent) REQUIRE a.id IS UNIQUE;

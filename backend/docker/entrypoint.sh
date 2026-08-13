@@ -2,7 +2,7 @@
 set -e
 
 echo "Waiting for PostgreSQL to be ready..."
-until pg_isready -h postgres -U sibuchen; do
+until pg_isready -h postgres -U yuze; do
     sleep 1
 done
 

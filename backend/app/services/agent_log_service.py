@@ -18,7 +18,7 @@ class AgentLogService:
             base = Path(tianting_home)
         else:
             base = Path.home()
-        return base / ".tianting" / "agent_logs"
+        return base / ".yuze" / "agent_logs"
 
     def _ensure_dir(self, conversation_id: str) -> Path:
         now = datetime.now(timezone.utc)

@@ -7,7 +7,7 @@ from typing import Any
 
 
 class TiantingException(Exception):
-    """天听基础异常"""
+    """宇泽基础异常"""
 
     def __init__(
         self,

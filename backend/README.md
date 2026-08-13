@@ -1,6 +1,6 @@
-# TianTing 天听智能客服系统
+# 宇泽智能客服系统
 
-天听智能客服系统后端服务，基于 FastAPI 构建，提供完整的智能客服功能。
+宇泽智能客服系统后端服务，基于 FastAPI 构建，提供完整的智能客服功能。
 
 ## 功能特性
 
@@ -66,10 +66,10 @@ cp .env.example .env
 
 ```bash
 # 连接 PostgreSQL 并创建扩展
-psql -U sibuchen -c "CREATE EXTENSION IF NOT EXISTS vector;"
+psql -U yuze -c "CREATE EXTENSION IF NOT EXISTS vector;"
 
 # 执行初始化脚本
-psql -U sibuchen -d tianting -f ../init.sql
+psql -U yuze -d yuze -f ../init.sql
 ```
 
 #### 启动服务
@@ -194,10 +194,10 @@ pytest --cov=app tests/
 
 ```bash
 # 构建镜像
-docker build -t tianting-backend .
+docker build -t yuze-backend .
 
 # 运行容器
-docker run -d -p 8000:8000 --env-file .env tianting-backend
+docker run -d -p 8000:8000 --env-file .env yuze-backend
 ```
 
 ### 生产环境

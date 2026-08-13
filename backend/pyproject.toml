@@ -1,9 +1,9 @@
 [project]
-name = "tianting-backend"
+name = "yuze-backend"
 version = "1.0.0"
-description = "TianTing Intelligent Customer Service System Backend"
+description = "YuZe Intelligent Customer Service System Backend"
 authors = [
-    {name = "TianTing Team", email = "team@tianting.com"}
+    {name = "YuZe Team", email = "team@yuze.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.12"
@@ -25,8 +25,10 @@ dependencies = [
     "arq>=0.27.0",
     "slowapi>=0.1.9",
     "langgraph>=0.2.0",
+    "langgraph-checkpoint-postgres>=2.0",
     "langchain-core>=0.3.0",
     "langchain-openai>=0.2.0",
+    "psycopg-binary>=3.2.0",
 ]
 
 [project.optional-dependencies]

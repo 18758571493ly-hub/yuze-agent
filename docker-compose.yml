@@ -1,5 +1,5 @@
 # ============================================================================
-# TianTing Docker Compose — 生产模式
+# 宇泽 Docker Compose — 生产模式
 
 # 启动: docker compose -f docker-compose.yml up -d
 # 通过 -f 显式指定只使用基础文件，从而忽略 docker-compose.override.yml
@@ -13,47 +13,47 @@
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: tianting-postgres
+    container_name: yuze-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: tianting
-      POSTGRES_USER: sibuchen
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-sibuchen-password}
+      POSTGRES_DB: yuze
+      POSTGRES_USER: yuze
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-yuze-password}
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sibuchen -d tianting"]
+      test: ["CMD-SHELL", "pg_isready -U yuze -d yuze"]
       interval: 5s
       timeout: 5s
       retries: 5
     networks:
-      - tianting-sibuchen
+      - yuze
 
   redis:
     image: redis:7-alpine
-    container_name: tianting-redis
+    container_name: yuze-redis
     restart: unless-stopped
     environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis-sibuchen-password}
-    command: redis-server --requirepass ${REDIS_PASSWORD:-redis-sibuchen-password}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis-yuze-password}
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis-yuze-password}
     volumes:
       - redis_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-redis-sibuchen-password} ping"]
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-redis-yuze-password} ping"]
       interval: 5s
       timeout: 5s
       retries: 5
     networks:
-      - tianting-sibuchen
+      - yuze
 
   qdrant:
     image: qdrant/qdrant:latest
-    container_name: tianting-qdrant
+    container_name: yuze-qdrant
     restart: unless-stopped
     environment:
-      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-qdrant-sibuchen-password}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-qdrant-yuze-password}
     volumes:
       - qdrant_data:/qdrant/storage
     healthcheck:
@@ -62,66 +62,66 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - tianting-sibuchen
+      - yuze
 
   neo4j:
     image: neo4j:5-community
-    container_name: tianting-neo4j
+    container_name: yuze-neo4j
     restart: unless-stopped
     environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-neo4j-sibuchen-password}
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-neo4j-yuze-password}
       NEO4J_PLUGINS: '["apoc"]'
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
       - ./database/neo4j:/init-scripts:ro
     healthcheck:
-      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-neo4j-sibuchen-password}", "RETURN 1"]
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-neo4j-yuze-password}", "RETURN 1"]
       interval: 10s
       timeout: 10s
       retries: 5
       start_period: 30s
     networks:
-      - tianting-sibuchen
+      - yuze
 
   mongodb:
     image: mongo:7
-    container_name: tianting-mongodb
+    container_name: yuze-mongodb
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: sibuchen
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-mongo-sibuchen-password}
-      MONGO_INITDB_DATABASE: tianting
+      MONGO_INITDB_ROOT_USERNAME: yuze
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-mongo-yuze-password}
+      MONGO_INITDB_DATABASE: yuze
     volumes:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
       - ./database/mongodb/01_init.js:/docker-entrypoint-initdb.d/01_init.js:ro
     healthcheck:
-      test: ["CMD-SHELL", "mongosh -u sibuchen -p $${MONGO_PASSWORD:-mongo-sibuchen-password} --authenticationDatabase admin --eval \"db.adminCommand('ping')\""]
+      test: ["CMD-SHELL", "mongosh -u yuze -p $${MONGO_PASSWORD:-mongo-yuze-password} --authenticationDatabase admin --eval \"db.adminCommand('ping')\""]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
     networks:
-      - tianting-sibuchen
+      - yuze
 
   backend:
-    image: sibuchen-tianting-backend
+    image: yuze-backend
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: tianting-backend
+    container_name: yuze-backend
     restart: unless-stopped
     environment:
       - APP_PORT=2811
-      - DATABASE_URL=postgresql+asyncpg://sibuchen:${POSTGRES_PASSWORD:-postgres-sibuchen-password}@postgres:5432/tianting
-      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis-sibuchen-password}@redis:6379/0
-      - ARQ_REDIS_URL=redis://:${REDIS_PASSWORD:-redis-sibuchen-password}@redis:6379/1
+      - DATABASE_URL=postgresql+asyncpg://yuze:${POSTGRES_PASSWORD:-postgres-yuze-password}@postgres:5432/yuze
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis-yuze-password}@redis:6379/0
+      - ARQ_REDIS_URL=redis://:${REDIS_PASSWORD:-redis-yuze-password}@redis:6379/1
       - ENVIRONMENT=production
       - CORS_ORIGINS=["http://localhost:${GATEWAY_PORT:-3534}","http://127.0.0.1:${GATEWAY_PORT:-3534}"]
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-this-in-production}
       - ENCRYPTION_KEY=${ENCRYPTION_KEY:-change-this-32-byte-key-in-prod!}
-      - TOKEN_STORE_DIR=/home/tianting/.tianting
+      - TOKEN_STORE_DIR=/home/yuze/.yuze
       - FEISHU_ENABLED=${FEISHU_ENABLED:-false}
       - FEISHU_APP_ID=${FEISHU_APP_ID:-}
       - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
@@ -134,13 +134,13 @@ services:
       - EMBED_MODEL_DIMENSION=${EMBED_MODEL_DIMENSION:-4096}
       - QDRANT_ENABLED=${QDRANT_ENABLED:-true}
       - QDRANT_URL=http://qdrant:6333
-      - QDRANT_API_KEY=${QDRANT_API_KEY:-qdrant-sibuchen-password}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-qdrant-yuze-password}
       - NEO4J_ENABLED=${NEO4J_ENABLED:-true}
       - NEO4J_URI=bolt://neo4j:7687
       - NEO4J_USER=neo4j
-      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-neo4j-sibuchen-password}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-neo4j-yuze-password}
       - MONGODB_ENABLED=${MONGODB_ENABLED:-true}
-      - MONGODB_URL=mongodb://sibuchen:${MONGO_PASSWORD:-mongo-sibuchen-password}@mongodb:27017/tianting?authSource=admin
+      - MONGODB_URL=mongodb://yuze:${MONGO_PASSWORD:-mongo-yuze-password}@mongodb:27017/yuze?authSource=admin
     depends_on:
       postgres:
         condition: service_healthy
@@ -153,26 +153,26 @@ services:
       mongodb:
         condition: service_started
     volumes:
-      - tianting_data:/home/tianting/.tianting
-      - tianting_uploads:/tmp/tianting/uploads
+      - yuze_data:/home/yuze/.yuze
+      - yuze_uploads:/tmp/yuze/uploads
     networks:
-      - tianting-sibuchen
+      - yuze
 
   frontend:
-    image: sibuchen-tianting-frontend
+    image: yuze-frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: tianting-frontend
+    container_name: yuze-frontend
     restart: unless-stopped
     depends_on:
       - backend
     networks:
-      - tianting-sibuchen
+      - yuze
 
   gateway:
     image: nginx:alpine
-    container_name: tianting-gateway
+    container_name: yuze-gateway
     restart: unless-stopped
     ports:
       - "${GATEWAY_PORT:-3534}:80"
@@ -182,29 +182,29 @@ services:
       - frontend
       - backend
     networks:
-      - tianting-sibuchen
+      - yuze
 
 volumes:
   postgres_data:
-    name: sibuchen-tianting-postgres-data
+    name: yuze-postgres-data
   redis_data:
-    name: sibuchen-tianting-redis-data
-  tianting_data:
-    name: sibuchen-tianting-data
-  tianting_uploads:
-    name: sibuchen-tianting-uploads
+    name: yuze-redis-data
+  yuze_data:
+    name: yuze-data
+  yuze_uploads:
+    name: yuze-uploads
   qdrant_data:
-    name: sibuchen-tianting-qdrant-data
+    name: yuze-qdrant-data
   neo4j_data:
-    name: sibuchen-tianting-neo4j-data
+    name: yuze-neo4j-data
   neo4j_logs:
-    name: sibuchen-tianting-neo4j-logs
+    name: yuze-neo4j-logs
   mongodb_data:
-    name: sibuchen-tianting-mongodb-data
+    name: yuze-mongodb-data
   mongodb_config:
-    name: sibuchen-tianting-mongodb-config
+    name: yuze-mongodb-config
 
 networks:
-  tianting-sibuchen:
-    name: tianting-sibuchen_tianting-sibuchen
+  yuze:
+    name: yuze_yuze
     driver: bridge

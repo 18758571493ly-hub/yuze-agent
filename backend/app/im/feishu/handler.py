@@ -11,6 +11,10 @@ from app.services.conversation_service import ConversationService
 from app.agents.runtime.runtime import AgentRuntime
 from app.im.feishu.client import get_feishu_client
 from app.ws.channels import channels
+from app.config import settings
+
+from app.agents.runtime.checkpoint import get_checkpointer
+from app.agents.runtime.langgraph_runtime import LangGraphAgentRuntime
 
 logger = logging.getLogger(__name__)
 
@@ -138,8 +142,18 @@ async def _invoke_agent(
     db: AsyncSession,
 ) -> str:
     try:
-        logger.debug(f"[_invoke_agent] Creating AgentRuntime for conversation {conversation.id}")
-        runtime = AgentRuntime(db)
+        logger.debug(f"[_invoke_agent] Creating runtime for conversation {conversation.id}")
+
+        if settings.langgraph_enabled:
+            try:
+                checkpointer = get_checkpointer()
+                runtime = LangGraphAgentRuntime(db, checkpointer=checkpointer)
+            except Exception:
+                logger.warning("Failed to create LangGraphAgentRuntime, falling back to AgentRuntime")
+                runtime = AgentRuntime(db)
+        else:
+            runtime = AgentRuntime(db)
+
         logger.debug("[_invoke_agent] Calling process_message...")
         response = await runtime.process_message(
             conversation_id=conversation.id,

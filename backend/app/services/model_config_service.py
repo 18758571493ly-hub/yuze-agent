@@ -111,6 +111,8 @@ class ModelConfigService:
 
     @staticmethod
     def _normalize_chat_url(base_url: str) -> str:
+        if not base_url:
+            return ""
         url = base_url.rstrip("/")
         if url.endswith("/chat/completions"):
             return url
@@ -118,6 +120,8 @@ class ModelConfigService:
 
     @staticmethod
     def _normalize_base_url(base_url: str) -> str:
+        if not base_url:
+            return ""
         url = base_url.rstrip("/")
         if url.endswith("/chat/completions"):
             url = url[:-len("/chat/completions")]

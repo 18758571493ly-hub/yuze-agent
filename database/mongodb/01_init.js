@@ -1,9 +1,9 @@
 // ============================================================================
-// TianTing MongoDB Initialization
-// 天听系统 MongoDB 数据库初始化
+// YuZe MongoDB Initialization
+// 宇泽系统 MongoDB 数据库初始化
 // ============================================================================
 
-db = db.getSiblingDB('tianting');
+db = db.getSiblingDB('yuze');
 
 db.createCollection('agent_operation_logs');
 db.agent_operation_logs.createIndex(
@@ -47,4 +47,4 @@ db.conversation_transcripts.createIndex(
     { name: 'idx_created_at' }
 );
 
-print('TianTing MongoDB initialization completed.');
+print('YuZe MongoDB initialization completed.');

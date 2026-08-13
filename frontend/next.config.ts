@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   rewrites: async () => [
     {
       source: '/api/:path*',
-      destination: 'http://localhost:2811/api/v1/:path*',
+      destination: 'http://backend:2811/api/v1/:path*',
     },
   ],
 };

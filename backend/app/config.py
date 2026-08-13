@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    app_name: str = "TianTing"
+    app_name: str = "宇泽"
     app_version: str = "1.0.0"
     app_port: int = 2811
     debug: bool = False
@@ -41,14 +41,14 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = Field(
-        default="postgresql+asyncpg://sibuchen:postgres-sibuchen-password@localhost:5432/tianting"
+        default="postgresql+asyncpg://yuze:postgres-yuze-password@localhost:5432/yuze"
     )
     database_pool_size: int = 20
     database_max_overflow: int = 10
     database_echo: bool = False
 
     # Redis
-    redis_url: str = Field(default="redis://:redis-sibuchen-password@localhost:6379/0")
+    redis_url: str = Field(default="redis://:redis-yuze-password@localhost:6379/0")
     redis_max_connections: int = 50
 
     # JWT
@@ -69,11 +69,11 @@ class Settings(BaseSettings):
     # Token Store
     token_store_dir: str = Field(default="")
 
-    # Tianting Home
+    # YuZe Home (alias TIANTING_HOME for env compat)
     tianting_home: str = Field(default="", alias="TIANTING_HOME")
 
     # File Upload
-    upload_dir: str = "/tmp/tianting/uploads"
+    upload_dir: str = "/tmp/yuze/uploads"
     max_upload_size: int = 50 * 1024 * 1024  # 50MB
     allowed_file_types: list[str] = ["pdf", "docx", "txt", "md"]
 
@@ -88,14 +88,15 @@ class Settings(BaseSettings):
     cache_chat_history_max_len: int = 50
 
     # ARQ Redis
-    arq_redis_url: str = Field(default="redis://:redis-sibuchen-password@localhost:6379/1")
+    arq_redis_url: str = Field(default="redis://:redis-yuze-password@localhost:6379/1")
 
-    # LangGraph Checkpoint
+    # LangGraph
+    langgraph_enabled: bool = False
     langgraph_checkpointer: Literal["postgres"] = "postgres"
 
     # RAG
     embed_model_base_url: str | None = Field(default="https://integrate.api.nvidia.com/v1", alias="EMBED_MODEL_BASE_URL")
-    embed_model_api_key: str | None = Field(default="nvapi-sibuchen-free-api-key", alias="EMBED_MODEL_API_KEY")
+    embed_model_api_key: str | None = Field(default="nvapi-yuze-free-api-key", alias="EMBED_MODEL_API_KEY")
     embed_model_id: str | None = Field(default="nvidia/nv-embed-v1", alias="EMBED_MODEL_ID")
     embed_model_dimension: int | None = Field(default=4096, alias="EMBED_MODEL_DIMENSION")
     embedding_model: str = "nvidia/nv-embed-v1"
@@ -107,8 +108,8 @@ class Settings(BaseSettings):
     # Qdrant
     qdrant_enabled: bool = False
     qdrant_url: str = Field(default="http://localhost:6333")
-    qdrant_api_key: str | None = Field(default="qdrant-sibuchen-password")
-    qdrant_collection_prefix: str = "tianting"
+    qdrant_api_key: str | None = Field(default="qdrant-yuze-password")
+    qdrant_collection_prefix: str = "yuze"
 
     # LLM Default
     default_model_config_id: str | None = None
@@ -125,12 +126,12 @@ class Settings(BaseSettings):
     neo4j_enabled: bool = False
     neo4j_uri: str = Field(default="bolt://localhost:7687")
     neo4j_user: str = Field(default="neo4j")
-    neo4j_password: str = Field(default="neo4j-sibuchen-password")
+    neo4j_password: str = Field(default="neo4j-yuze-password")
 
     # MongoDB
     mongodb_enabled: bool = False
-    mongodb_url: str = Field(default="mongodb://sibuchen:mongo-sibuchen-password@localhost:27017/tianting?authSource=admin")
-    mongodb_db_name: str = "tianting"
+    mongodb_url: str = Field(default="mongodb://yuze:mongo-yuze-password@localhost:27017/yuze?authSource=admin")
+    mongodb_db_name: str = "yuze"
 
     # Snowflake
     snowflake_enabled: bool = False

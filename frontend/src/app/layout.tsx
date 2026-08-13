@@ -7,8 +7,8 @@ import { AuthProvider } from "@/components/providers/AuthProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "TianTing",
-  description: "TianTing Multi-Agent Customer Service System",
+  title: "宇泽",
+  description: "宇泽 Multi-Agent Customer Service System",
 };
 
 export default function RootLayout({

@@ -148,7 +148,7 @@ interface LoginCharactersProps {
   brandName?: string;
 }
 
-export function LoginCharacters({ isTyping, passwordLength, showPassword, brandName = "TianTing" }: LoginCharactersProps) {
+export function LoginCharacters({ isTyping, passwordLength, showPassword, brandName = "宇泽" }: LoginCharactersProps) {
   const [mouseX, setMouseX] = useState<number>(0);
   const [mouseY, setMouseY] = useState<number>(0);
   const [isPurpleBlinking, setIsPurpleBlinking] = useState(false);

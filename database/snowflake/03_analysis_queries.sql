@@ -1,6 +1,6 @@
 -- ============================================================================
--- TianTing Snowflake Analysis Query Templates
--- 天听系统 Snowflake 预定义分析查询模板
+-- YuZe Snowflake Analysis Query Templates
+-- 宇泽系统 Snowflake 预定义分析查询模板
 -- ============================================================================
 
 USE DATABASE TIANTING_RAW;

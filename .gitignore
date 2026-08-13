@@ -82,12 +82,20 @@ uploads/
 
 # understand-anything
 .claude
+.understand-anything/
 
 # gitleaks
 gitleaks-report.json
 
 # 参考文件
-.tianting/
+.yuze/
+
+# 个人文件
+*.pdf
+
+# 数据目录
+data/
+logs/
 
 *.enc
 *.bak

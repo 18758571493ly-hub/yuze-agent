@@ -1,7 +1,7 @@
 """
 Token Store
-Token 加密文件存储：将 JWT 加密存储在 ~/.tianting/{session_id}.enc
-Windows 自动适配 %USERPROFILE%\\.tianting
+Token 加密文件存储：将 JWT 加密存储在 ~/.yuze/{session_id}.enc
+Windows 自动适配 %USERPROFILE%\\.yuze
 """
 
 import base64
@@ -23,7 +23,7 @@ def _get_token_store_dir() -> Path:
         base = Path(os.environ.get("USERPROFILE", Path.home()))
     else:
         base = Path.home()
-    return base / ".tianting"
+    return base / ".yuze"
 
 
 class TokenStore:

@@ -1,6 +1,6 @@
 -- ============================================================================
--- TianTing Snowflake ANALYTICS Layer
--- 天听系统 Snowflake 分析层：物化视图
+-- YuZe Snowflake ANALYTICS Layer
+-- 宇泽系统 Snowflake 分析层：物化视图
 -- ============================================================================
 
 USE DATABASE TIANTING_RAW;

@@ -78,15 +78,23 @@ class GraphSyncService:
             return {"status": "error"}
 
     async def sync_agent(self, agent_id: str, name: str, agent_type: str, is_enabled: bool) -> None:
+        if not neo4j_manager.enabled:
+            return
         await neo4j_manager.merge_agent(agent_id, name, agent_type, is_enabled)
 
     async def sync_sub_agent_relation(self, parent_id: str, sub_id: str) -> None:
+        if not neo4j_manager.enabled:
+            return
         await neo4j_manager.merge_relationship(parent_id, sub_id, "Agent", "Agent", "HAS_SUB_AGENT")
 
     async def sync_knowledge_doc_relation(self, agent_id: str, doc_id: str) -> None:
+        if not neo4j_manager.enabled:
+            return
         await neo4j_manager.merge_relationship(agent_id, doc_id, "Agent", "KnowledgeDocument", "HAS_KNOWLEDGE_DOC")
 
     async def sync_qa_relation(self, agent_id: str, qa_id: str) -> None:
+        if not neo4j_manager.enabled:
+            return
         await neo4j_manager.merge_relationship(agent_id, qa_id, "Agent", "KnowledgeQA", "HAS_QA")
 
     async def remove_sub_agent_relation(self, parent_id: str, sub_id: str) -> None:
@@ -114,6 +122,8 @@ class GraphSyncService:
         )
 
     async def sync_user(self, user_id: str, name: str) -> None:
+        if not user_id:
+            return
         await neo4j_manager.merge_user(user_id, name)
 
     async def sync_conversation_relation(
@@ -121,10 +131,13 @@ class GraphSyncService:
     ) -> None:
         if not neo4j_manager.enabled:
             return
-        await neo4j_manager.merge_user(user_id, "")
         await neo4j_manager.merge_conversation(conversation_id, intent, channel)
-        await neo4j_manager.merge_relationship(user_id, conversation_id, "User", "Conversation", "INITIATED")
-        await neo4j_manager.merge_relationship(conversation_id, agent_id, "Conversation", "Agent", "HANDLED_BY")
+        # 用户信息可能为空（如未登录的 Web 聊天），有 user_id 时才同步用户节点和关系
+        if user_id:
+            await neo4j_manager.merge_user(user_id, "")
+            await neo4j_manager.merge_relationship(user_id, conversation_id, "User", "Conversation", "INITIATED")
+        if agent_id:
+            await neo4j_manager.merge_relationship(conversation_id, agent_id, "Conversation", "Agent", "HANDLED_BY")
 
 
 graph_sync_service = GraphSyncService()

@@ -448,7 +448,7 @@ export default function SkillsPage() {
           </button>
         }
         width={640}
-        destroyOnClose
+        destroyOnHidden
       >
         {detailSkill?.resources?.length > 0 ? (
           <div className="space-y-2">

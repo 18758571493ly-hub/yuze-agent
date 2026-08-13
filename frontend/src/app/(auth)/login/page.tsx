@@ -60,7 +60,7 @@ export default function LoginPage() {
               isTyping={isTyping}
               passwordLength={password.length}
               showPassword={showPassword}
-              brandName="TianTing"
+              brandName="宇泽"
             />
           </div>
 
@@ -75,7 +75,7 @@ export default function LoginPage() {
             <div className="bg-primary-container rounded-2xl flex items-center justify-center text-primary shadow-soft border border-primary/20 w-20 h-20 mb-2">
               <span className="material-symbols-outlined" style={{ fontSize: '52px' }}>support_agent</span>
             </div>
-            <h1 className="font-h1 text-3xl text-on-surface m-0 tracking-tight font-bold">TianTing</h1>
+            <h1 className="font-h1 text-3xl text-on-surface m-0 tracking-tight font-bold">宇泽</h1>
           </header>
 
           {/* Login Form */}

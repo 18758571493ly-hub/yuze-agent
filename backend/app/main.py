@@ -1,10 +1,17 @@
 """
-TianTing Application
+宇泽 Application
 FastAPI应用入口 + lifespan事件管理
 """
 
 import os
+import sys
 from contextlib import asynccontextmanager
+
+# Windows 下 psycopg/asyncpg 需要 SelectorEventLoop，而非默认的 ProactorEventLoop
+if sys.platform == "win32":
+    import asyncio
+    import selectors
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -41,6 +48,9 @@ async def lifespan(app: FastAPI):
     from app.services.mongo_client import mongo_client
     await mongo_client.init()
 
+    from app.agents.runtime.checkpoint import init_checkpointer
+    await init_checkpointer()
+
     if neo4j_manager.enabled:
         from app.core.database import get_db_context
         from app.graph.sync_service import graph_sync_service
@@ -63,6 +73,10 @@ async def lifespan(app: FastAPI):
     await qdrant_manager.close()
     await redis_manager.close()
     await mongo_client.close()
+
+    from app.agents.runtime.checkpoint import close_checkpointer
+    await close_checkpointer()
+
     await close_database()
 
 
@@ -71,7 +85,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="天听（TianTing）智能客服系统后端API",
+        description="宇泽智能客服系统后端API",
         docs_url=settings.docs_url,
         redoc_url=settings.redoc_url,
         openapi_url=settings.openapi_url,

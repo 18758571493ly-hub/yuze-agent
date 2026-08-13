@@ -1,5 +1,5 @@
 {
-  "name": "tianting-frontend",
+  "name": "yuze-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -38,5 +38,12 @@
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@swc/core",
+      "sharp"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\HTML原型\\Skills.html';
+const htmlPath = 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\HTML原型\\Skills.html';
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
 
 // Extract the tailwind config json
@@ -33,7 +33,7 @@ if (match) {
     
     themeCss += '}\n';
     
-    const globalsPath = 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\tianting-frontend\\src\\app\\globals.css';
+    const globalsPath = 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\yuze-frontend\\src\\app\\globals.css';
     let globalsContent = fs.readFileSync(globalsPath, 'utf8');
     globalsContent += themeCss;
     fs.writeFileSync(globalsPath, globalsContent);

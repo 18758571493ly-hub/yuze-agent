@@ -27,18 +27,18 @@ function htmlToJsx(html) {
 
 const templates = [
     {
-        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\HTML原型\\log in.html',
-        outFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\tianting-frontend\\src\\app\\(auth)\\login\\page.tsx',
+        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\HTML原型\\log in.html',
+        outFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\yuze-frontend\\src\\app\\(auth)\\login\\page.tsx',
         regex: /<body[^>]*>([\s\S]*?)<\/body>/
     },
     {
-        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\HTML原型\\register.html',
-        outFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\tianting-frontend\\src\\app\\(auth)\\register\\page.tsx',
+        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\HTML原型\\register.html',
+        outFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\yuze-frontend\\src\\app\\(auth)\\register\\page.tsx',
         regex: /<body[^>]*>([\s\S]*?)<\/body>/
     },
     {
-        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\HTML原型\\forgot password.html',
-        outFile: 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\tianting-frontend\\src\\app\\(auth)\\forgot-password\\page.tsx',
+        htmlFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\HTML原型\\forgot password.html',
+        outFile: 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\yuze-frontend\\src\\app\\(auth)\\forgot-password\\page.tsx',
         regex: /<body[^>]*>([\s\S]*?)<\/body>/
     }
 ];

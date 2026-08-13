@@ -8,7 +8,6 @@ import { useTranslations } from 'next-intl';
 import { FluidDropdown } from '@/components/ui/fluid-dropdown';
 import { SlidingSwitch } from '@/components/ui/SlidingSwitch';
 import { Languages, Globe } from 'lucide-react';
-import BrandLogo from '@/app/sibuchen.png';
 import { settingsApi } from '@/lib/api';
 import AvatarCropper from '@/components/ui/AvatarCropper';
 
@@ -311,7 +310,7 @@ export default function SettingsPage() {
                   className="w-full bg-surface-bg border border-outline-variant rounded-lg px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
                   placeholder="Enter the greeting message..."
                   rows={4}
-                  defaultValue="您好！欢迎使用 TianTing 客服系统。请问有什么我可以帮您的？"
+                  defaultValue="您好！欢迎使用 宇泽 客服系统。请问有什么我可以帮您的？"
                 />
               </div>
               <div>
@@ -333,15 +332,11 @@ export default function SettingsPage() {
           {/* About Section Card */}
           <div className="bg-card-bg rounded-xl p-lg shadow-soft border border-border md:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-md">
             <div className="flex items-center gap-md">
-              <div className="w-12 h-12 rounded-lg overflow-hidden border border-primary/20">
-                <img 
-                  alt="Logo" 
-                  className="w-full h-full object-cover" 
-                  src={BrandLogo.src} 
-                />
+              <div className="w-12 h-12 rounded-lg overflow-hidden border border-primary/20 flex items-center justify-center bg-primary-container">
+                <span className="material-symbols-outlined text-primary" style={{ fontSize: '28px' }}>support_agent</span>
               </div>
               <div className="flex items-baseline gap-sm">
-                <h4 className="font-h3 text-h3 text-on-surface">TianTing</h4>
+                <h4 className="font-h3 text-h3 text-on-surface">宇泽</h4>
                 <span className="font-code text-code text-on-surface-variant">v1.0.0</span>
               </div>
             </div>

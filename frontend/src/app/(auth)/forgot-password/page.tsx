@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
               isTyping={isTyping}
               passwordLength={0}
               showPassword={false}
-              brandName="TianTing"
+              brandName="宇泽"
             />
           </div>
 

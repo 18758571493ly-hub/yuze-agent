@@ -1,16 +1,15 @@
-# TianTing（天听）智能客服系统 — 项目介绍
+# 宇泽智能客服系统 — 项目介绍
 <div align="center">
 
 **基于 LangGraph 的 multi-agents 客服系统**
 <!-- 静态徽章 https://img.shields.io/badge/<左侧文字>-<右侧文字>-<颜色> -->
 [![License](https://img.shields.io/badge/License-GPLv3-D6336C.svg?logo=GPLv3&logoColor=BD0000)](https://www.gnu.org/licenses/gpl-3.0)
-[![GitHub](https://img.shields.io/badge/GitHub-TianTing-181717?logo=github&logoColor=181717)](https://github.com/sibuchen/TianTing)
-[![Author](https://img.shields.io/badge/Author-sibuchen-orange?logo=github&logoColor=181717)](https://github.com/sibuchen/)
+[![GitHub](https://img.shields.io/badge/GitHub-YuZe-181717?logo=github&logoColor=181717)](#)
 
 </div>
 ## 一、项目概述
 
-TianTing 是一个**企业级 AI 智能客服平台**，支持多渠道接入（Web 网页、飞书 IM），采用 Agent 编排架构实现意图识别与自动路由，结合 RAG 检索增强、知识图谱、MCP 工具调用和人工客服转接，为用户提供端到端的智能问答服务。
+宇泽是一个**企业级 AI 智能客服平台**，支持多渠道接入（Web 网页、飞书 IM），采用 Agent 编排架构实现意图识别与自动路由，结合 RAG 检索增强、知识图谱、MCP 工具调用和人工客服转接，为用户提供端到端的智能问答服务。
 
 项目采用**前后端分离 + Docker 容器化**部署，后端基于 Python FastAPI，前端基于 Next.js (React)，通过 Nginx 网关统一入口。
 
@@ -78,7 +77,7 @@ Next.js   FastAPI (:2811)
 
 ### 3.1 Agent 编排系统
 
-这是天听的核心引擎。系统采用**编排器 + 子 Agent** 的多智能体架构：
+这是宇泽的核心引擎。系统采用**编排器 + 子 Agent** 的多智能体架构：
 
 - **Orchestrator（编排器）**：作为入口 Agent，负责意图识别和任务路由。编排器通过 LLM Tool Calling 机制，自主决定是直接回复用户，还是调用子 Agent 处理特定问题。
 - **专业 Agent**：包括 FAQ Agent（常见问题）、After-sale Agent（售后处理）、Custom Agent（自定义），每种 Agent 拥有独立的 System Prompt、模型配置、技能和工具。
@@ -123,7 +122,7 @@ Next.js   FastAPI (:2811)
 
 ### 3.2 MCP 工具系统
 
-天听实现了完整的 **Model Context Protocol (MCP) 客户端**（`agents/mcp_client.py`），支持两种传输模式：
+宇泽实现了完整的 **Model Context Protocol (MCP) 客户端**（`agents/mcp_client.py`），支持两种传输模式：
 
 - **SSE 模式**：通过 HTTP 连接远程 MCP Server，获取工具列表
 - **stdio 模式**：通过子进程启动本地 MCP Server，使用 JSON-RPC 2.0 协议通信（支持 `initialize` 握手、`tools/list` 发现、`tools/call` 执行）
@@ -147,7 +146,7 @@ LLM 返回 tool_calls
 
 ### 3.3 RAG 检索增强系统
 
-天听实现了完整的 RAG Pipeline，支持**文档检索**和 **QA 检索**两条路径：
+宇泽实现了完整的 RAG Pipeline，支持**文档检索**和 **QA 检索**两条路径：
 
 **文档检索链路**（`rag/`）：
 

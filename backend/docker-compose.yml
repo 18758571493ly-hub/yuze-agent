@@ -3,24 +3,24 @@ version: '3.8'
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: tianting-postgres
+    container_name: yuze-postgres
     environment:
-      POSTGRES_DB: tianting
-      POSTGRES_USER: sibuchen
-      POSTGRES_PASSWORD: postgres-sibuchen-password
+      POSTGRES_DB: yuze
+      POSTGRES_USER: yuze
+      POSTGRES_PASSWORD: postgres-yuze-password
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sibuchen"]
+      test: ["CMD-SHELL", "pg_isready -U yuze"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: tianting-redis
+    container_name: yuze-redis
     ports:
       - "6379:6379"
     volumes:
@@ -35,20 +35,20 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: tianting-backend
+    container_name: yuze-backend
     environment:
-      DATABASE_URL: postgresql+asyncpg://sibuchen:postgres-sibuchen-password@postgres:5432/tianting
+      DATABASE_URL: postgresql+asyncpg://yuze:postgres-yuze-password@postgres:5432/yuze
       REDIS_URL: redis://redis:6379/0
       ARQ_REDIS_URL: redis://redis:6379/1
       JWT_SECRET_KEY: your-secret-key-change-in-production
       ENCRYPTION_KEY: your-32-byte-encryption-key!
-      TOKEN_STORE_DIR: /home/tianting/.tianting
+      TOKEN_STORE_DIR: /home/yuze/.yuze
     ports:
       - "8000:8000"
     volumes:
-      - ./uploads:/tmp/tianting/uploads
-      - ./logs:/var/log/tianting
-      - tianting_data:/home/tianting/.tianting
+      - ./uploads:/tmp/yuze/uploads
+      - ./logs:/var/log/yuze
+      - yuze_data:/home/yuze/.yuze
     depends_on:
       postgres:
         condition: service_healthy
@@ -64,18 +64,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: tianting-worker
+    container_name: yuze-worker
     command: ["arq", "app.tasks.worker:WorkerSettings"]
     environment:
-      DATABASE_URL: postgresql+asyncpg://sibuchen:postgres-sibuchen-password@postgres:5432/tianting
+      DATABASE_URL: postgresql+asyncpg://yuze:postgres-yuze-password@postgres:5432/yuze
       REDIS_URL: redis://redis:6379/0
       ARQ_REDIS_URL: redis://redis:6379/1
       JWT_SECRET_KEY: your-secret-key-change-in-production
       ENCRYPTION_KEY: your-32-byte-encryption-key!
-      TOKEN_STORE_DIR: /home/tianting/.tianting
+      TOKEN_STORE_DIR: /home/yuze/.yuze
     volumes:
-      - ./uploads:/tmp/tianting/uploads
-      - tianting_data:/home/tianting/.tianting
+      - ./uploads:/tmp/yuze/uploads
+      - yuze_data:/home/yuze/.yuze
     depends_on:
       postgres:
         condition: service_healthy
@@ -85,4 +85,4 @@ services:
 volumes:
   postgres_data:
   redis_data:
-  tianting_data:
+  yuze_data:

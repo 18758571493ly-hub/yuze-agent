@@ -20,8 +20,8 @@ function htmlToJsx(html) {
     return jsx;
 }
 
-const htmlFile = 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\HTML原型\\Skills.html';
-const outFile = 'd:\\Learning\\CodeData\\XM\\13_TianTing\\TianTing_frontend2\\tianting-frontend\\src\\app\\(admin)\\skills\\page.tsx';
+const htmlFile = 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\HTML原型\\Skills.html';
+const outFile = 'd:\\Learning\\CodeData\\XM\\13_YuZe\\YuZe_frontend2\\yuze-frontend\\src\\app\\(admin)\\skills\\page.tsx';
 
 const content = fs.readFileSync(htmlFile, 'utf8');
 

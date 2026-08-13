@@ -174,7 +174,7 @@ export default function ApiKeysPage() {
                   </div>
                   <div>
                     <h3 className="font-h3 text-h3 text-on-surface font-semibold tracking-tight">{config.name}</h3>
-                    <p className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">{t(config.description)}</p>
+                    <p className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">{config.description || ''}</p>
                   </div>
                 </div>
                 <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border ${config.status === 'error'
@@ -184,7 +184,7 @@ export default function ApiKeysPage() {
                   <span className={`w-1.5 h-1.5 rounded-full ${config.status === 'error' ? 'bg-error animate-pulse' : 'bg-success'
                     }`}></span>
                   <span className={`font-label-sm text-label-sm font-medium ${config.status === 'error' ? 'text-error' : 'text-success'
-                    }`}>{t(config.status)}</span>
+                    }`}>{config.status ? t(config.status) : ''}</span>
                 </div>
               </div>
 
@@ -231,7 +231,7 @@ export default function ApiKeysPage() {
               {config.errorMsg && (
                 <div className="mb-lg p-4 bg-error/[0.03] border border-error/10 rounded-xl flex items-start gap-3">
                   <span className="material-symbols-outlined text-error text-xl">report</span>
-                  <p className="font-body-sm text-body-sm text-on-surface leading-relaxed">{t(config.errorMsg)}</p>
+                  <p className="font-body-sm text-body-sm text-on-surface leading-relaxed">{config.errorMsg}</p>
                 </div>
               )}
 
@@ -247,7 +247,7 @@ export default function ApiKeysPage() {
                           : 'bg-surface-bg text-on-surface-variant border-outline-variant'
                           }`}
                       >
-                        {t(agent)}
+                        {agent ? t(agent) : agent}
                       </span>
                     ))}
                   </div>

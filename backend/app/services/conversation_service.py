@@ -75,7 +75,7 @@ class ConversationService:
         welcome_message = Message(
             conversation_id=conversation.id,
             role="system",
-            content="您好！欢迎使用天听智能客服系统，有什么可以帮您的？",
+            content="您好！欢迎使用宇泽智能客服系统，有什么可以帮您的？",
             is_system_message=True,
         )
         self.db.add(welcome_message)
@@ -109,7 +109,7 @@ class ConversationService:
             conversation_id=conversation.id,
             status="active",
             channel=channel,
-            welcome_message="您好！欢迎使用天听智能客服系统，有什么可以帮您的？",
+            welcome_message="您好！欢迎使用宇泽智能客服系统，有什么可以帮您的？",
         )
 
     async def get_session(

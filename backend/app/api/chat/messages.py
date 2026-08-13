@@ -18,11 +18,37 @@ from app.schemas.conversation import (
 from app.schemas.common import BaseResponse
 from app.services.conversation_service import ConversationService
 from app.agents.runtime.runtime import AgentRuntime
+from app.agents.runtime.checkpoint import get_checkpointer
+from app.agents.runtime.langgraph_runtime import LangGraphAgentRuntime
 from app.dependencies import get_db
 from app.ws.channels import channels
+from app.config import settings
 from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter()
+
+
+def _create_runtime(db: AsyncSession) -> AgentRuntime:
+    """创建 Agent 运行时实例
+
+    根据配置选择 LangGraph 运行时（带 checkpoint）或原始运行时：
+    - LANGGRAPH_ENABLED=true → LangGraphAgentRuntime（状态图 + checkpoint 持久化）
+    - LANGGRAPH_ENABLED=false → AgentRuntime（原有手写循环）
+
+    降级策略：如果 LangGraph 运行时初始化失败，自动回退到原始运行时。
+    """
+    if settings.langgraph_enabled:
+        try:
+            checkpointer = get_checkpointer()
+            return LangGraphAgentRuntime(db, checkpointer=checkpointer)
+        except Exception:
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "Failed to create LangGraphAgentRuntime, falling back to AgentRuntime"
+            )
+
+    return AgentRuntime(db)
 
 
 @router.get("/{session_id}/messages", response_model=MessageListResponse)
@@ -63,7 +89,7 @@ async def generate_chat_stream(
 
     conversation, _ = await service.get_session(session_id)
 
-    runtime = AgentRuntime(db)
+    runtime = _create_runtime(db)
 
     is_transfer = False
     full_response = ""
